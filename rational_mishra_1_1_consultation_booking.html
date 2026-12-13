@@ -1,0 +1,2682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rational Mishra — 1:1 Consultation Booking</title>
+    <!-- Google Fonts: Space Grotesk & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* ==================== 1. DESIGN TOKENS & RESET ==================== */
+        :root {
+            --bg-page: #F8F7F4;
+            --bg-surface: #FFFFFF;
+            --bg-subtle: #F2EFE9;
+            --bg-dark: #121417;
+            --bg-dark-elevated: #1B1F24;
+            --border-light: #E5E2DC;
+            --border-dark: rgba(255, 255, 255, 0.14);
+
+            --accent: #C84B31;
+            --accent-hover: #B03E26;
+            --accent-soft: #FDF1EE;
+            --accent-border: rgba(200, 75, 49, 0.35);
+
+            --sage: #1F6E68;
+            --sage-soft: #EAF4F3;
+            --sage-border: rgba(31, 110, 104, 0.25);
+
+            --text-primary: #121417;
+            --text-secondary: #4B5563;
+            --text-muted: #6B7280;
+
+            --shadow-card: 0 12px 32px rgba(18, 20, 23, 0.06);
+            --shadow-hover: 0 16px 38px rgba(18, 20, 23, 0.10);
+            --shadow-cta: 0 8px 22px rgba(200, 75, 49, 0.28);
+
+            --radius-sm: 10px;
+            --radius-md: 16px;
+            --radius-lg: 24px;
+            --radius-full: 9999px;
+
+            --font-display: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            -webkit-text-size-adjust: 100%;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--bg-page);
+            background-image: radial-gradient(circle at 15% 10%, rgba(200, 75, 49, 0.05) 0%, transparent 42%),
+                              radial-gradient(circle at 85% 30%, rgba(31, 110, 104, 0.05) 0%, transparent 45%);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+            padding-bottom: 84px; /* Space for mobile sticky bar */
+        }
+
+        @media (min-width: 768px) {
+            body {
+                padding-bottom: 0;
+            }
+        }
+
+        img, svg {
+            display: block;
+            max-width: 100%;
+        }
+
+        button, input, select, textarea {
+            font-family: inherit;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .container-narrow {
+            width: 100%;
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ==================== 2. STICKY TOP NAVBAR ==================== */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            background: rgba(248, 247, 244, 0.9);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .navbar-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 68px;
+            gap: 16px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 0;
+        }
+
+        .brand-avatar {
+            width: 38px;
+            height: 38px;
+            border-radius: var(--radius-full);
+            background: var(--bg-dark);
+            border: 2px solid var(--accent);
+            overflow: hidden;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .brand-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .brand-monogram {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 13px;
+            color: #FFFFFF;
+            letter-spacing: 0.04em;
+        }
+
+        .brand-text {
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+        }
+
+        .brand-name {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 16px;
+            color: var(--text-primary);
+            line-height: 1.2;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .brand-handle {
+            font-size: 12px;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-secondary);
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .menu-toggle {
+            display: none;
+            width: 42px;
+            height: 42px;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 5px;
+            border: 1px solid var(--border-light);
+            border-radius: 12px;
+            background: var(--bg-surface);
+            color: var(--text-primary);
+            cursor: pointer;
+        }
+
+        .menu-toggle span {
+            display: block;
+            width: 18px;
+            height: 2px;
+            border-radius: 999px;
+            background: currentColor;
+            transition: transform 0.2s ease, opacity 0.2s ease;
+        }
+
+        .menu-toggle[aria-expanded="true"] span:nth-child(1) {
+            transform: translateY(7px) rotate(45deg);
+        }
+
+        .menu-toggle[aria-expanded="true"] span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .menu-toggle[aria-expanded="true"] span:nth-child(3) {
+            transform: translateY(-7px) rotate(-45deg);
+        }
+
+        @media (max-width: 767px) {
+            .navbar-inner {
+                height: auto;
+                min-height: 68px;
+                flex-wrap: wrap;
+            }
+
+            .menu-toggle {
+                display: inline-flex;
+                margin-left: auto;
+            }
+
+            .nav-menu {
+                display: none;
+                width: 100%;
+                flex-basis: 100%;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 12px;
+                padding: 0 0 16px;
+            }
+
+            .nav-menu.open {
+                display: flex;
+            }
+
+            .nav-links {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0;
+                border: 1px solid var(--border-light);
+                border-radius: 14px;
+                overflow: hidden;
+                background: var(--bg-surface);
+            }
+
+            .nav-links a {
+                padding: 13px 14px;
+                border-bottom: 1px solid var(--border-light);
+            }
+
+            .nav-links a:last-child {
+                border-bottom: none;
+            }
+
+            .nav-cta {
+                width: 100%;
+            }
+        }
+
+        .nav-cta {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px 18px;
+            min-height: 42px;
+            border-radius: var(--radius-full);
+            background: var(--bg-dark);
+            color: #FFFFFF;
+            font-size: 13px;
+            font-weight: 600;
+            transition: background 0.2s ease, transform 0.15s ease;
+            white-space: nowrap;
+        }
+
+        .nav-cta:hover {
+            background: var(--accent);
+            transform: translateY(-1px);
+        }
+
+        /* ==================== 3. HERO SECTION & CREATOR PROFILE ==================== */
+        .hero {
+            padding: 44px 0 56px;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        @media (min-width: 768px) {
+            .hero {
+                padding: 72px 0 84px;
+            }
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 36px;
+            align-items: center;
+        }
+
+        @media (min-width: 900px) {
+            .hero-grid {
+                grid-template-columns: 1.3fr 0.9fr;
+                gap: 56px;
+            }
+        }
+
+        .hero-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px;
+            border-radius: var(--radius-full);
+            background: var(--sage-soft);
+            border: 1px solid var(--sage-border);
+            color: var(--sage);
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .hero-pill-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--sage);
+        }
+
+        .hero-title {
+            font-family: var(--font-display);
+            font-size: clamp(32px, 5vw, 52px);
+            font-weight: 700;
+            line-height: 1.12;
+            letter-spacing: -0.025em;
+            color: var(--text-primary);
+            margin-bottom: 18px;
+        }
+
+        .hero-title span {
+            color: var(--accent);
+        }
+
+        .hero-subtitle {
+            font-size: clamp(16px, 2vw, 18px);
+            color: var(--text-secondary);
+            line-height: 1.65;
+            margin-bottom: 28px;
+            max-width: 580px;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 32px;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 15px 28px;
+            min-height: 52px;
+            border-radius: var(--radius-md);
+            background: var(--accent);
+            color: #FFFFFF;
+            font-weight: 700;
+            font-size: 15px;
+            border: none;
+            cursor: pointer;
+            box-shadow: var(--shadow-cta);
+            transition: background 0.2s ease, transform 0.15s ease;
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-hover);
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 15px 24px;
+            min-height: 52px;
+            border-radius: var(--radius-md);
+            background: var(--bg-surface);
+            color: var(--text-primary);
+            font-weight: 600;
+            font-size: 15px;
+            border: 1px solid var(--border-light);
+            cursor: pointer;
+            transition: border-color 0.2s ease, background 0.2s ease;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--text-primary);
+            background: var(--bg-subtle);
+        }
+
+        .hero-metrics {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            padding-top: 22px;
+            border-top: 1px solid var(--border-light);
+        }
+
+        .metric-value {
+            font-family: var(--font-display);
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .metric-label {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        /* Creator Portrait Card */
+        .creator-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            padding: 28px 24px;
+            box-shadow: var(--shadow-card);
+            text-align: center;
+            position: relative;
+        }
+
+        .portrait-ring {
+            width: 132px;
+            height: 132px;
+            margin: 0 auto 18px;
+            border-radius: var(--radius-full);
+            padding: 4px;
+            background: linear-gradient(135deg, var(--accent), var(--bg-dark));
+            position: relative;
+        }
+
+        .portrait-inner {
+            width: 100%;
+            height: 100%;
+            border-radius: var(--radius-full);
+            background: var(--bg-dark);
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .portrait-inner img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .portrait-monogram {
+            font-family: var(--font-display);
+            font-size: 38px;
+            font-weight: 700;
+            color: #FFFFFF;
+            letter-spacing: 0.04em;
+        }
+
+        .portrait-monogram span {
+            color: var(--accent);
+        }
+
+        .creator-name {
+            font-family: var(--font-display);
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .creator-tagline {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--accent);
+            margin-top: 4px;
+            margin-bottom: 12px;
+        }
+
+        .creator-bio {
+            font-size: 13.5px;
+            color: var(--text-secondary);
+            line-height: 1.55;
+            margin-bottom: 18px;
+        }
+
+        .social-pills {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .social-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 12px;
+            border-radius: var(--radius-full);
+            background: var(--bg-subtle);
+            border: 1px solid var(--border-light);
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-primary);
+            transition: border-color 0.2s ease;
+        }
+
+        .social-pill:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        /* ==================== 4. OBSIDIAN PHILOSOPHY BANNER ==================== */
+        .philosophy-banner {
+            background: var(--bg-dark);
+            color: #FFFFFF;
+            padding: 44px 0;
+        }
+
+        .philosophy-inner {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            text-align: center;
+            max-width: 780px;
+            margin: 0 auto;
+        }
+
+        .philosophy-kicker {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.14em;
+            color: #F3A694;
+        }
+
+        .philosophy-quote {
+            font-family: var(--font-display);
+            font-size: clamp(20px, 3vw, 28px);
+            font-weight: 700;
+            line-height: 1.32;
+            color: #FFFFFF;
+        }
+
+        .philosophy-sub {
+            font-size: 14px;
+            color: #9CA3AF;
+        }
+
+        /* ==================== 5. WHAT WE WILL DISCUSS ==================== */
+        .topics-section {
+            padding: 64px 0;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 640px;
+            margin: 0 auto 40px;
+        }
+
+        .section-kicker {
+            display: inline-block;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: var(--accent);
+            margin-bottom: 8px;
+        }
+
+        .section-title {
+            font-family: var(--font-display);
+            font-size: clamp(26px, 3.5vw, 36px);
+            font-weight: 700;
+            color: var(--text-primary);
+            line-height: 1.2;
+            margin-bottom: 10px;
+        }
+
+        .section-desc {
+            font-size: 15px;
+            color: var(--text-secondary);
+        }
+
+        .topics-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 18px;
+        }
+
+        @media (min-width: 640px) {
+            .topics-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 960px) {
+            .topics-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        .topic-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-md);
+            padding: 24px 20px;
+            box-shadow: 0 4px 16px rgba(18, 20, 23, 0.03);
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        .topic-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--accent-border);
+        }
+
+        .topic-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            background: var(--accent-soft);
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 18px;
+            margin-bottom: 14px;
+        }
+
+        .topic-title {
+            font-family: var(--font-display);
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+        }
+
+        .topic-desc {
+            font-size: 13.5px;
+            color: var(--text-secondary);
+            line-height: 1.55;
+        }
+
+        /* ==================== 6. 3-STEP PROGRESSIVE BOOKING WIZARD ==================== */
+        .booking-section {
+            padding: 68px 0 80px;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .wizard-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-card);
+            overflow: hidden;
+        }
+
+        /* Dark Header Bar inside Booking Card */
+        .wizard-topbar {
+            background: var(--bg-dark);
+            color: #FFFFFF;
+            padding: 18px 22px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        @media (min-width: 640px) {
+            .wizard-topbar {
+                padding: 20px 32px;
+            }
+        }
+
+        .wizard-topbar-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 0;
+        }
+
+        .wizard-mini-avatar {
+            width: 38px;
+            height: 38px;
+            border-radius: var(--radius-full);
+            background: var(--bg-dark-elevated);
+            border: 1.5px solid rgba(255, 255, 255, 0.25);
+            overflow: hidden;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 12px;
+            color: var(--accent);
+        }
+
+        .wizard-mini-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .wizard-topbar-title {
+            font-family: var(--font-display);
+            font-size: 15px;
+            font-weight: 700;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .wizard-topbar-sub {
+            font-size: 12px;
+            color: #9CA3AF;
+        }
+
+        .step-badge {
+            padding: 5px 12px;
+            border-radius: var(--radius-full);
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid var(--border-dark);
+            font-size: 12px;
+            font-weight: 600;
+            color: #F3F4F6;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        /* Visual 3-Step Progress Stepper Bar */
+        .stepper-bar {
+            background: var(--bg-subtle);
+            border-bottom: 1px solid var(--border-light);
+            padding: 16px 16px;
+        }
+
+        @media (min-width: 640px) {
+            .stepper-bar {
+                padding: 18px 32px;
+            }
+        }
+
+        .stepper-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+        }
+
+        @media (min-width: 640px) {
+            .stepper-grid {
+                gap: 16px;
+            }
+        }
+
+        .stepper-tab {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 10px;
+            border-radius: 12px;
+            background: transparent;
+            border: 1px solid transparent;
+            text-align: left;
+            cursor: pointer;
+            transition: background 0.2s ease, border-color 0.2s ease;
+            min-width: 0;
+        }
+
+        .stepper-tab:hover {
+            background: rgba(255, 255, 255, 0.7);
+        }
+
+        .stepper-tab.active {
+            background: var(--bg-surface);
+            border-color: var(--border-light);
+            box-shadow: 0 2px 8px rgba(18, 20, 23, 0.04);
+        }
+
+        .stepper-circle {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-display);
+            font-size: 13px;
+            font-weight: 700;
+            flex-shrink: 0;
+            background: var(--bg-surface);
+            border: 1.5px solid var(--border-light);
+            color: var(--text-muted);
+            transition: all 0.2s ease;
+        }
+
+        .stepper-tab.active .stepper-circle {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: #FFFFFF;
+        }
+
+        .stepper-tab.completed .stepper-circle {
+            background: var(--sage);
+            border-color: var(--sage);
+            color: #FFFFFF;
+        }
+
+        .stepper-meta {
+            min-width: 0;
+        }
+
+        .stepper-kicker {
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--text-muted);
+        }
+
+        .stepper-tab.active .stepper-kicker {
+            color: var(--accent);
+        }
+
+        .stepper-tab.completed .stepper-kicker {
+            color: var(--sage);
+        }
+
+        .stepper-label {
+            font-size: 12.5px;
+            font-weight: 700;
+            color: var(--text-muted);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        @media (min-width: 640px) {
+            .stepper-label {
+                font-size: 14px;
+            }
+        }
+
+        .stepper-tab.active .stepper-label,
+        .stepper-tab.completed .stepper-label {
+            color: var(--text-primary);
+        }
+
+        /* Wizard Panels */
+        .wizard-panel {
+            padding: 24px 20px 28px;
+            animation: panelFade 0.25s ease-out;
+        }
+
+        @media (min-width: 640px) {
+            .wizard-panel {
+                padding: 36px 36px 40px;
+            }
+        }
+
+        .wizard-panel.hidden {
+            display: none;
+        }
+
+        @keyframes panelFade {
+            from {
+                opacity: 0;
+                transform: translateY(6px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .panel-heading {
+            margin-bottom: 24px;
+        }
+
+        .panel-title {
+            font-family: var(--font-display);
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 4px;
+        }
+
+        .panel-sub {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        /* Step 1: Plan Cards */
+        .plan-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 18px;
+            margin-bottom: 28px;
+        }
+
+        @media (min-width: 720px) {
+            .plan-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .plan-card {
+            position: relative;
+            background: var(--bg-page);
+            border: 2px solid var(--border-light);
+            border-radius: var(--radius-md);
+            padding: 24px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .plan-card:hover {
+            border-color: var(--accent-border);
+            background: var(--bg-surface);
+        }
+
+        .plan-card.selected {
+            background: var(--bg-surface);
+            border-color: var(--accent);
+            box-shadow: 0 10px 26px rgba(200, 75, 49, 0.12);
+        }
+
+        .plan-badge {
+            position: absolute;
+            top: -12px;
+            right: 18px;
+            background: var(--sage);
+            color: #FFFFFF;
+            font-size: 10.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            padding: 4px 12px;
+            border-radius: var(--radius-full);
+            box-shadow: 0 4px 10px rgba(31, 110, 104, 0.25);
+        }
+
+        .plan-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .plan-duration {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--text-muted);
+        }
+
+        .plan-name {
+            font-family: var(--font-display);
+            font-size: 19px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-top: 2px;
+        }
+
+        .plan-price {
+            font-family: var(--font-display);
+            font-size: 26px;
+            font-weight: 700;
+            color: var(--accent);
+            line-height: 1;
+        }
+
+        .plan-desc {
+            font-size: 13.5px;
+            color: var(--text-secondary);
+            line-height: 1.55;
+            margin-bottom: 16px;
+        }
+
+        .plan-features {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            padding-top: 14px;
+            border-top: 1px solid var(--border-light);
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+
+        .plan-features li {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .plan-check {
+            color: var(--sage);
+            font-weight: 700;
+        }
+
+        /* Recap Bar (Used in Step 2 & Step 3) */
+        .recap-bar {
+            background: var(--bg-subtle);
+            border: 1px solid var(--border-light);
+            border-radius: 14px;
+            padding: 14px 16px;
+            margin-bottom: 24px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .recap-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 13.5px;
+            color: var(--text-primary);
+        }
+
+        .recap-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--sage);
+            flex-shrink: 0;
+        }
+
+        .recap-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .chip-btn {
+            padding: 7px 12px;
+            min-height: 34px;
+            border-radius: 8px;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-light);
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--accent);
+            cursor: pointer;
+            transition: background 0.15s ease;
+        }
+
+        .chip-btn:hover {
+            background: var(--accent-soft);
+        }
+
+        /* Step 2: Horizontal Scroll-Snap Date Strip & IST Slot Grid */
+        .field-label-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .field-label-caps {
+            font-size: 11.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--text-muted);
+        }
+
+        .tz-badge {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--sage);
+            background: var(--sage-soft);
+            border: 1px solid var(--sage-border);
+            padding: 4px 10px;
+            border-radius: 8px;
+        }
+
+        .date-strip {
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            padding-bottom: 6px;
+            margin-bottom: 24px;
+            scrollbar-width: none;
+        }
+
+        .date-strip::-webkit-scrollbar {
+            display: none;
+        }
+
+        @media (min-width: 720px) {
+            .date-strip {
+                display: grid;
+                grid-template-columns: repeat(7, 1fr);
+                overflow-x: visible;
+            }
+        }
+
+        .date-pill {
+            scroll-snap-align: start;
+            flex: 0 0 88px;
+            min-height: 76px;
+            padding: 12px 8px;
+            border-radius: 14px;
+            background: var(--bg-page);
+            border: 1.5px solid var(--border-light);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2px;
+            cursor: pointer;
+            transition: all 0.18s ease;
+        }
+
+        .date-pill:hover {
+            border-color: var(--accent-border);
+            background: var(--bg-surface);
+        }
+
+        .date-pill.selected {
+            background: var(--bg-dark);
+            border-color: var(--bg-dark);
+            color: #FFFFFF;
+            box-shadow: 0 6px 16px rgba(18, 20, 23, 0.18);
+        }
+
+        .date-day {
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            opacity: 0.75;
+        }
+
+        .date-num {
+            font-family: var(--font-display);
+            font-size: 20px;
+            font-weight: 700;
+            line-height: 1.15;
+        }
+
+        .date-month {
+            font-size: 11px;
+            font-weight: 500;
+            opacity: 0.8;
+        }
+
+        .time-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-bottom: 26px;
+        }
+
+        @media (min-width: 600px) {
+            .time-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 12px;
+            }
+        }
+
+        .time-slot {
+            min-height: 52px;
+            padding: 12px 14px;
+            border-radius: 12px;
+            background: var(--bg-page);
+            border: 1.5px solid var(--border-light);
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-primary);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: all 0.18s ease;
+        }
+
+        .time-slot:hover:not(:disabled) {
+            border-color: var(--accent);
+            background: var(--bg-surface);
+        }
+
+        .time-slot.selected {
+            background: var(--accent-soft);
+            border-color: var(--accent);
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        .time-slot:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+            text-decoration: line-through;
+            background: var(--bg-subtle);
+        }
+
+        /* Step 3: Form Controls (16px font to prevent iOS Safari zoom) */
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 18px;
+            margin-bottom: 18px;
+        }
+
+        @media (min-width: 640px) {
+            .form-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .form-label {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .form-label span {
+            color: var(--accent);
+        }
+
+        .form-control {
+            width: 100%;
+            min-height: 48px;
+            padding: 12px 14px;
+            border-radius: 12px;
+            background: var(--bg-page);
+            border: 1.5px solid var(--border-light);
+            font-size: 16px; /* Prevents iOS auto-zoom */
+            color: var(--text-primary);
+            transition: border-color 0.2s ease, background 0.2s ease;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--accent);
+            background: var(--bg-surface);
+        }
+
+        textarea.form-control {
+            min-height: 112px;
+            resize: vertical;
+            line-height: 1.5;
+        }
+
+        .inline-alert {
+            padding: 12px 16px;
+            border-radius: 12px;
+            background: #FEF2F2;
+            border: 1px solid #FECACA;
+            color: #991B1B;
+            font-size: 13.5px;
+            font-weight: 500;
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .inline-alert.hidden {
+            display: none;
+        }
+
+        /* Wizard Footer Navigation */
+        .wizard-footer {
+            padding-top: 20px;
+            border-top: 1px solid var(--border-light);
+            display: flex;
+            flex-direction: column-reverse;
+            gap: 12px;
+        }
+
+        @media (min-width: 600px) {
+            .wizard-footer {
+                flex-direction: row;
+                align-items: center;
+                justify-content: space-between;
+            }
+        }
+
+        .wizard-recap-text {
+            font-size: 13.5px;
+            color: var(--text-secondary);
+        }
+
+        .wizard-recap-text strong {
+            color: var(--text-primary);
+        }
+
+        .btn-back {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 14px 22px;
+            min-height: 50px;
+            border-radius: var(--radius-md);
+            background: var(--bg-subtle);
+            border: 1px solid var(--border-light);
+            color: var(--text-primary);
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.15s ease;
+        }
+
+        .btn-back:hover {
+            background: #E7E3DA;
+        }
+
+        /* ==================== 7. FAQ ACCORDION ==================== */
+        .faq-section {
+            padding: 64px 0 80px;
+        }
+
+        .faq-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .faq-item {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+        }
+
+        .faq-trigger {
+            width: 100%;
+            padding: 18px 20px;
+            min-height: 56px;
+            background: transparent;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            text-align: left;
+            font-family: var(--font-display);
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text-primary);
+            cursor: pointer;
+        }
+
+        .faq-plus {
+            font-size: 20px;
+            font-weight: 400;
+            color: var(--accent);
+            transition: transform 0.25s ease;
+            flex-shrink: 0;
+        }
+
+        .faq-item.open .faq-plus {
+            transform: rotate(45deg);
+        }
+
+        .faq-body {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .faq-item.open .faq-body {
+            max-height: 220px;
+        }
+
+        .faq-answer {
+            padding: 0 20px 18px;
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        /* ==================== 8. FOOTER ==================== */
+        .footer {
+            background: var(--bg-dark);
+            color: #9CA3AF;
+            padding: 40px 0;
+            font-size: 13.5px;
+        }
+
+        .footer-inner {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            align-items: center;
+            text-align: center;
+        }
+
+        @media (min-width: 768px) {
+            .footer-inner {
+                flex-direction: row;
+                justify-content: space-between;
+                text-align: left;
+            }
+        }
+
+        .footer-brand {
+            font-family: var(--font-display);
+            font-size: 17px;
+            font-weight: 700;
+            color: #FFFFFF;
+            margin-bottom: 4px;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            color: #E5E7EB;
+            font-weight: 500;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+
+        /* ==================== 9. STICKY MOBILE BOTTOM BAR ==================== */
+        .mobile-sticky-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 35;
+            background: var(--bg-dark);
+            color: #FFFFFF;
+            padding: 12px 16px;
+            border-top: 1px solid var(--border-dark);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            transition: transform 0.25s ease, opacity 0.25s ease;
+        }
+
+        .mobile-sticky-bar.hidden-bar {
+            transform: translateY(100%);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        @media (min-width: 768px) {
+            .mobile-sticky-bar {
+                display: none;
+            }
+        }
+
+        .mobile-bar-title {
+            font-family: var(--font-display);
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .mobile-bar-sub {
+            font-size: 12px;
+            color: #6EE7B7;
+        }
+
+        .mobile-bar-btn {
+            padding: 11px 18px;
+            min-height: 44px;
+            border-radius: 12px;
+            background: var(--accent);
+            color: #FFFFFF;
+            font-size: 13.5px;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        /* ==================== 10. MODALS (PAYMENT & CONFIRMATION) ==================== */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 50;
+            background: rgba(18, 20, 23, 0.72);
+            backdrop-filter: blur(6px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+        }
+
+        .modal-box {
+            width: 100%;
+            max-width: 500px;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            padding: 28px 24px;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+            animation: panelFade 0.22s ease-out;
+        }
+
+        .modal-check {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            background: var(--sage-soft);
+            color: var(--sage);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: 700;
+            margin: 0 auto 14px;
+        }
+
+        .modal-title {
+            font-family: var(--font-display);
+            font-size: 22px;
+            font-weight: 700;
+            text-align: center;
+            color: var(--text-primary);
+            margin-bottom: 6px;
+        }
+
+        .modal-sub {
+            font-size: 13.5px;
+            color: var(--text-secondary);
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .summary-box {
+            background: var(--bg-page);
+            border: 1px solid var(--border-light);
+            border-radius: 14px;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            font-size: 13.5px;
+            margin-bottom: 18px;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .summary-key {
+            color: var(--text-muted);
+        }
+
+        .summary-val {
+            font-weight: 600;
+            color: var(--text-primary);
+            text-align: right;
+        }
+
+        .meet-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 10px 12px;
+            border-radius: 10px;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-light);
+            font-size: 12.5px;
+            font-family: monospace;
+            color: var(--sage);
+        }
+
+        .modal-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .payment-box {
+            max-width: 560px;
+            max-height: min(760px, calc(100vh - 32px));
+            overflow-y: auto;
+        }
+
+        .payment-layout {
+            display: grid;
+            grid-template-columns: minmax(180px, 220px) 1fr;
+            align-items: center;
+            gap: 24px;
+            margin: 22px 0;
+        }
+
+        .payment-qr-wrap {
+            padding: 10px;
+            background: #FFFFFF;
+            border: 1px solid var(--border-light);
+            border-radius: 16px;
+            box-shadow: 0 8px 20px rgba(18, 20, 23, 0.08);
+        }
+
+        .payment-qr {
+            width: 100%;
+            aspect-ratio: 1;
+            object-fit: contain;
+            border-radius: 8px;
+        }
+
+        .payment-copy {
+            font-size: 13.5px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        .payment-copy strong {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--text-primary);
+            font-family: var(--font-display);
+            font-size: 17px;
+        }
+
+        .payment-amount {
+            display: inline-flex;
+            margin-top: 12px;
+            padding: 8px 12px;
+            border-radius: 10px;
+            background: var(--accent-soft);
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        .payment-confirm {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 13px 14px;
+            border: 1px solid var(--sage-border);
+            border-radius: 12px;
+            background: var(--sage-soft);
+            color: var(--text-primary);
+            font-size: 13px;
+            line-height: 1.45;
+        }
+
+        .payment-confirm input {
+            width: 18px;
+            height: 18px;
+            margin-top: 1px;
+            accent-color: var(--sage);
+            flex-shrink: 0;
+        }
+
+        .payment-disclaimer {
+            margin-top: 12px;
+            font-size: 12px;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        @media (max-width: 560px) {
+            .payment-layout {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+
+            .payment-qr-wrap {
+                width: min(230px, 72vw);
+                margin: 0 auto;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==================== STICKY HEADER ==================== -->
+    <header class="navbar">
+        <div class="container navbar-inner">
+            <a href="#" class="brand">
+                <div class="brand-avatar">
+                    <img data-creator-img alt="Rational Mishra" style="display:none;">
+                    <span data-creator-fallback class="brand-monogram">RM</span>
+                </div>
+                <div class="brand-text">
+                    <span class="brand-name">Rational Mishra</span>
+                    <span class="brand-handle">@Rational_Mishra</span>
+                </div>
+            </a>
+
+            <button type="button" id="menu-toggle" class="menu-toggle" aria-label="Open navigation menu" aria-controls="nav-menu" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <div id="nav-menu" class="nav-menu">
+                <nav class="nav-links" aria-label="Primary navigation">
+                    <a href="#topics">What We Discuss</a>
+                    <a href="#booking">3-Step Booking</a>
+                    <a href="#faq">FAQs</a>
+                </nav>
+
+                <a href="#booking" class="nav-cta">Book 1:1 Call</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== HERO & CREATOR PROFILE ==================== -->
+    <section class="hero">
+        <div class="container hero-grid">
+            <div>
+                <div class="hero-pill">
+                    <span class="hero-pill-dot"></span>
+                    <span>Direct 1:1 Clarity Sessions • Google Meet</span>
+                </div>
+
+                <h1 class="hero-title">
+                    Stop living life on <span>autopilot.</span> Get unfiltered 1:1 clarity.
+                </h1>
+
+                <p class="hero-subtitle">
+                    Think deeper. Question everything. Live consciously. Book a private, no-fluff 1:1 consultation with Rational Mishra to cut through societal noise, middle-class financial traps, and career indecision.
+                </p>
+
+                <div class="hero-actions">
+                    <a href="#booking" class="btn-primary">
+                        <span>Schedule Your 1:1 Session</span>
+                        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+                        </svg>
+                    </a>
+                    <a href="#topics" class="btn-secondary">Explore Discussion Themes</a>
+                </div>
+
+                <div class="hero-metrics">
+                    <div>
+                        <div class="metric-value">100% Private</div>
+                        <div class="metric-label">1-on-1 Google Meet</div>
+                    </div>
+                    <div>
+                        <div class="metric-value">30 / 60 Min</div>
+                        <div class="metric-label">Structured Diagnostic</div>
+                    </div>
+                    <div>
+                        <div class="metric-value">Zero Fluff</div>
+                        <div class="metric-label">First-Principles Logic</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Creator Profile Card with Live Photo Loader -->
+            <aside class="creator-card">
+                <div class="portrait-ring">
+                    <div class="portrait-inner">
+                        <img data-creator-img alt="Rational Mishra Portrait" style="display:none;">
+                        <div data-creator-fallback class="portrait-monogram">R<span>M</span></div>
+                    </div>
+                </div>
+
+                <h2 class="creator-name">Rational Mishra</h2>
+                <p class="creator-tagline">Independent Thinker • Educator • Creator</p>
+                <p class="creator-bio">
+                    "For people who refuse to be part of the crowd—who question the system, examine money & capitalism rationally, and design life on their own terms."
+                </p>
+
+                <div class="social-pills">
+                    <a href="https://www.youtube.com/@Rational_Mishra" target="_blank" rel="noopener noreferrer" class="social-pill">
+                        <span>▶ YouTube</span>
+                    </a>
+                    <a href="https://instagram.com/rationalmishra" target="_blank" rel="noopener noreferrer" class="social-pill">
+                        <span>◎ Instagram</span>
+                    </a>
+                    <a href="mailto:musafirmishra7@gmail.com" class="social-pill">
+                        <span>✉ Contact</span>
+                    </a>
+                </div>
+
+            </aside>
+        </div>
+    </section>
+
+    <!-- ==================== PHILOSOPHY BANNER ==================== -->
+    <section class="philosophy-banner">
+        <div class="container philosophy-inner">
+            <span class="philosophy-kicker">Core Philosophy</span>
+            <p class="philosophy-quote">
+                "Life is about far more than blindly earning, spending, and following the herd."
+            </p>
+            <p class="philosophy-sub">
+                Come with an honest problem. Leave with clear mental models and an actionable next step.
+            </p>
+        </div>
+    </section>
+
+    <!-- ==================== DISCUSSION THEMES ==================== -->
+    <section id="topics" class="topics-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-kicker">Session Focus Areas</span>
+                <h2 class="section-title">What We Can Solve Together</h2>
+                <p class="section-desc">
+                    Every session is tailored to your exact context across four core pillars from the channel.
+                </p>
+            </div>
+
+            <div class="topics-grid">
+                <article class="topic-card">
+                    <div class="topic-icon">₹</div>
+                    <h3 class="topic-title">Money & Middle-Class Traps</h3>
+                    <p class="topic-desc">
+                        Audit lifestyle inflation, EMI traps, savings illusions, and build a rational roadmap toward real financial independence.
+                    </p>
+                </article>
+
+                <article class="topic-card">
+                    <div class="topic-icon">🧭</div>
+                    <h3 class="topic-title">Career & Breaking Autopilot</h3>
+                    <p class="topic-desc">
+                        Evaluate job switches, skill leverage, solo ventures, or escaping unfulfilling paths without reckless financial risk.
+                    </p>
+                </article>
+
+                <article class="topic-card">
+                    <div class="topic-icon">⚡</div>
+                    <h3 class="topic-title">Independent Thinking & Mindset</h3>
+                    <p class="topic-desc">
+                        Deconstruct social conditioning, family pressure, and decision paralysis using calm, first-principles reasoning.
+                    </p>
+                </article>
+
+                <article class="topic-card">
+                    <div class="topic-icon">🎯</div>
+                    <h3 class="topic-title">Content & Personal Leverage</h3>
+                    <p class="topic-desc">
+                        Clarity on starting an authentic voice online, positioning your ideas, and building long-term intellectual capital.
+                    </p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 3-STEP PROGRESSIVE BOOKING WIZARD ==================== -->
+    <section id="booking" class="booking-section">
+        <div class="container-narrow">
+            <div class="section-header">
+                <span class="section-kicker">Direct 1:1 Access</span>
+                <h2 class="section-title">Schedule Your Session</h2>
+                <p class="section-desc">
+                    Complete three simple steps to lock in your private Google Meet consultation.
+                </p>
+            </div>
+
+            <div class="wizard-card">
+                <!-- Card Top Header -->
+                <div class="wizard-topbar">
+                    <div class="wizard-topbar-left">
+                        <div class="wizard-mini-avatar">
+                            <img data-creator-img alt="Rational Mishra" style="display:none;">
+                            <span data-creator-fallback>RM</span>
+                        </div>
+                        <div style="min-width:0;">
+                            <div class="wizard-topbar-title">1:1 Consultation with Rational Mishra</div>
+                            <div class="wizard-topbar-sub">Google Meet Video Call • IST (UTC+5:30)</div>
+                        </div>
+                    </div>
+                    <span id="wizard-step-badge" class="step-badge">Step 1 of 3</span>
+                </div>
+
+                <!-- 3-Step Visual Stepper Bar -->
+                <div class="stepper-bar">
+                    <div class="stepper-grid">
+                        <button type="button" id="step-tab-1" class="stepper-tab active" onclick="goToStep(1)">
+                            <span id="step-circle-1" class="stepper-circle">1</span>
+                            <div class="stepper-meta">
+                                <div class="stepper-kicker">Step 1</div>
+                                <div class="stepper-label">Choose Plan</div>
+                            </div>
+                        </button>
+
+                        <button type="button" id="step-tab-2" class="stepper-tab" onclick="goToStep(2)">
+                            <span id="step-circle-2" class="stepper-circle">2</span>
+                            <div class="stepper-meta">
+                                <div class="stepper-kicker">Step 2</div>
+                                <div class="stepper-label">Date & Time</div>
+                            </div>
+                        </button>
+
+                        <button type="button" id="step-tab-3" class="stepper-tab" onclick="goToStep(3)">
+                            <span id="step-circle-3" class="stepper-circle">3</span>
+                            <div class="stepper-meta">
+                                <div class="stepper-kicker">Step 3</div>
+                                <div class="stepper-label">Your Details</div>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- ==================== STEP 1: PLAN ONLY ==================== -->
+                <div id="panel-step-1" class="wizard-panel">
+                    <div class="panel-heading">
+                        <h3 class="panel-title">1. Choose Your Session Plan</h3>
+                        <p class="panel-sub">Select the session depth that best fits your current dilemma.</p>
+                    </div>
+
+                    <div class="plan-grid">
+                        <!-- Plan 1: 30-Min Clarity Call -->
+                        <div id="plan-card-clarity" class="plan-card selected" onclick="selectPlan('clarity')">
+                            <div>
+                                <div class="plan-header">
+                                    <div>
+                                        <div class="plan-duration">30 Minutes • Google Meet</div>
+                                        <h4 class="plan-name">30-Min Clarity Call</h4>
+                                    </div>
+                                    <div class="plan-price">₹999</div>
+                                </div>
+                                <p class="plan-desc">
+                                    Focused problem-solving on one key decision, financial checkup, or career crossroads.
+                                </p>
+                            </div>
+                            <ul class="plan-features">
+                                <li><span class="plan-check">✓</span> Best for 1 specific decision or bottleneck</li>
+                                <li><span class="plan-check">✓</span> Direct, unfiltered diagnostic Q&A</li>
+                            </ul>
+                        </div>
+
+                        <!-- Plan 2: 60-Min Deep Dive Strategy -->
+                        <div id="plan-card-deepdive" class="plan-card" onclick="selectPlan('deepdive')">
+                            <span class="plan-badge">Most Popular</span>
+                            <div>
+                                <div class="plan-header">
+                                    <div>
+                                        <div class="plan-duration">60 Minutes • Google Meet</div>
+                                        <h4 class="plan-name">60-Min Deep Dive Strategy</h4>
+                                    </div>
+                                    <div class="plan-price">₹1,999</div>
+                                </div>
+                                <p class="plan-desc">
+                                    Comprehensive roadmap covering money, middle-class traps, independent life design & Q&A.
+                                </p>
+                            </div>
+                            <ul class="plan-features">
+                                <li><span class="plan-check">✓</span> Complete life, career & money audit</li>
+                                <li><span class="plan-check">✓</span> Actionable roadmap & follow-up notes</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="wizard-footer">
+                        <div class="wizard-recap-text">
+                            Selected Plan: <strong id="step1-recap">30-Min Clarity Call (₹999)</strong>
+                        </div>
+                        <button type="button" class="btn-primary" onclick="goToStep(2)">
+                            <span>Continue to Date & Time</span>
+                            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- ==================== STEP 2: DATE & TIME ONLY ==================== -->
+                <div id="panel-step-2" class="wizard-panel hidden">
+                    <!-- Compact Plan Summary Pill -->
+                    <div class="recap-bar">
+                        <div class="recap-info">
+                            <span class="recap-dot"></span>
+                            <span>Plan: <strong id="step2-plan-pill">30-Min Clarity Call • ₹999</strong></span>
+                        </div>
+                        <div class="recap-actions">
+                            <button type="button" class="chip-btn" onclick="goToStep(1)">Edit Plan</button>
+                        </div>
+                    </div>
+
+                    <div class="panel-heading">
+                        <h3 class="panel-title">2. Select Date & IST Time</h3>
+                        <p class="panel-sub">Choose your preferred day and available slot.</p>
+                    </div>
+
+                    <!-- Date Selector -->
+                    <div class="field-label-row">
+                        <span class="field-label-caps">Select Date (Swipe on Mobile)</span>
+                        <span class="tz-badge">IST (UTC+5:30)</span>
+                    </div>
+                    <div id="date-strip" class="date-strip">
+                        <!-- Rendered dynamically -->
+                    </div>
+
+                    <!-- Time Selector -->
+                    <div class="field-label-row">
+                        <span class="field-label-caps">Available IST Time Slots</span>
+                    </div>
+                    <div id="time-grid" class="time-grid">
+                        <!-- Rendered dynamically -->
+                    </div>
+
+                    <div id="step2-alert" class="inline-alert hidden">
+                        <span>⚠ Please select an available IST time slot to continue.</span>
+                    </div>
+
+                    <div class="wizard-footer">
+                        <button type="button" class="btn-back" onclick="goToStep(1)">
+                            <span>← Back</span>
+                        </button>
+                        <button type="button" class="btn-primary" onclick="proceedToStep3()">
+                            <span>Continue to Your Details</span>
+                            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- ==================== STEP 3: YOUR DETAILS ONLY ==================== -->
+                <form id="booking-form" class="wizard-panel hidden" novalidate>
+                    <!-- Compact Plan + Date + Time Summary Chip -->
+                    <div class="recap-bar">
+                        <div class="recap-info">
+                            <span class="recap-dot"></span>
+                            <span id="step3-summary-pill"><strong>30-Min Clarity Call (₹999)</strong> • Loading...</span>
+                        </div>
+                        <div class="recap-actions">
+                            <button type="button" class="chip-btn" onclick="goToStep(1)">Change Plan</button>
+                            <button type="button" class="chip-btn" onclick="goToStep(2)">Change Time</button>
+                        </div>
+                    </div>
+
+                    <div class="panel-heading">
+                        <h3 class="panel-title">3. Fill Your Details</h3>
+                        <p class="panel-sub">Where should we send your Google Meet invite, and what are we solving?</p>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label class="form-label" for="input-name">Full Name <span>*</span></label>
+                            <input type="text" id="input-name" class="form-control" placeholder="e.g., Rohan Verma" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="input-email">Email Address <span>*</span></label>
+                            <input type="email" id="input-email" class="form-control" placeholder="rohan@example.com" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="input-phone">WhatsApp / Phone Number <span>*</span></label>
+                            <input type="tel" id="input-phone" class="form-control" placeholder="+91 98765 43210" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="input-topic">Topic Focus <span>*</span></label>
+                            <select id="input-topic" class="form-control" required>
+                                <option value="Money & Personal Finance">Money & Personal Finance</option>
+                                <option value="Career & Breaking Autopilot">Career & Breaking Autopilot</option>
+                                <option value="Independent Thinking & Mindset">Independent Thinking & Mindset</option>
+                                <option value="Business / Content Strategy">Business / Content Strategy</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group" style="margin-bottom: 22px;">
+                        <label class="form-label" for="input-context">Pre-Call Context — What problem or decision are you stuck on? <span>*</span></label>
+                        <textarea id="input-context" class="form-control" placeholder="Share your honest situation, key constraints, and what clarity you want by the end of our call..." required></textarea>
+                    </div>
+
+                    <div id="step3-alert" class="inline-alert hidden">
+                        <span id="step3-alert-msg">Please fill in all required fields before confirming.</span>
+                    </div>
+
+                    <div class="wizard-footer">
+                        <button type="button" class="btn-back" onclick="goToStep(2)">
+                            <span>← Back</span>
+                        </button>
+                        <button type="submit" class="btn-primary">
+                            <span id="confirm-btn-label">Continue to Payment (₹999)</span>
+                            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+                            </svg>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FAQ SECTION ==================== -->
+    <section id="faq" class="faq-section">
+        <div class="container-narrow">
+            <div class="section-header">
+                <span class="section-kicker">Before You Book</span>
+                <h2 class="section-title">Frequently Asked Questions</h2>
+            </div>
+
+            <div class="faq-list">
+                <div class="faq-item open">
+                    <button type="button" class="faq-trigger" onclick="toggleFaq(this)">
+                        <span>How does the 1:1 call take place?</span>
+                        <span class="faq-plus">+</span>
+                    </button>
+                    <div class="faq-body">
+                        <p class="faq-answer">
+                            All sessions are conducted privately via Google Meet. Once you confirm your slot, you immediately receive a unique meeting link and a downloadable calendar invite (.ics) along with email/WhatsApp confirmation.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button type="button" class="faq-trigger" onclick="toggleFaq(this)">
+                        <span>Can we speak in Hindi, Hinglish, or English?</span>
+                        <span class="faq-plus">+</span>
+                    </button>
+                    <div class="faq-body">
+                        <p class="faq-answer">
+                            Yes—just like the YouTube channel, you are completely free to converse in Hindi, Hinglish, or English—whichever lets you express your thoughts most clearly.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button type="button" class="faq-trigger" onclick="toggleFaq(this)">
+                        <span>What if I need to reschedule my booked slot?</span>
+                        <span class="faq-plus">+</span>
+                    </button>
+                    <div class="faq-body">
+                        <p class="faq-answer">
+                            You can reschedule free of charge up to 12 hours before your scheduled IST slot by replying to your confirmation email or messaging on WhatsApp.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="footer">
+        <div class="container footer-inner">
+            <div>
+                <div class="footer-brand">Rational Mishra</div>
+                <div>Think deeper. Question everything. Live consciously.</div>
+            </div>
+            <div class="footer-links">
+                <a href="https://www.youtube.com/@Rational_Mishra" target="_blank" rel="noopener noreferrer">YouTube</a>
+                <a href="https://instagram.com/rationalmishra" target="_blank" rel="noopener noreferrer">Instagram</a>
+                <a href="mailto:musafirmishra7@gmail.com">musafirmishra7@gmail.com</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== STICKY MOBILE BOTTOM BAR ==================== -->
+    <div id="mobile-bar" class="mobile-sticky-bar">
+        <div>
+            <div id="mobile-bar-plan" class="mobile-bar-title">30-Min Clarity Call • ₹999</div>
+            <div class="mobile-bar-sub">IST Slots Available</div>
+        </div>
+        <a href="#booking" class="mobile-bar-btn">Book 1:1 Session</a>
+    </div>
+
+    <!-- ==================== CONFIRMATION MODAL ==================== -->
+    <div id="confirm-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+        <div class="modal-box">
+            <div class="modal-check">✓</div>
+            <h3 class="modal-title">Booking Request Received</h3>
+            <p class="modal-sub">Your payment acknowledgement is recorded. We’ll verify it and send your final Google Meet invite.</p>
+
+            <div class="summary-box">
+                <div class="summary-row">
+                    <span class="summary-key">Booking ID</span>
+                    <span id="modal-booking-id" class="summary-val">#RM-8492</span>
+                </div>
+                <div class="summary-row">
+                    <span class="summary-key">Plan</span>
+                    <span id="modal-plan" class="summary-val">30-Min Clarity Call (₹999)</span>
+                </div>
+                <div class="summary-row">
+                    <span class="summary-key">Date & Time</span>
+                    <span id="modal-datetime" class="summary-val">—</span>
+                </div>
+                <div class="summary-row">
+                    <span class="summary-key">Attendee</span>
+                    <span id="modal-attendee" class="summary-val">—</span>
+                </div>
+                <div class="summary-row">
+                    <span class="summary-key">Focus</span>
+                    <span id="modal-topic" class="summary-val">—</span>
+                </div>
+            </div>
+
+            <div class="modal-actions">
+                <button type="button" class="btn-secondary" onclick="closeConfirmModal()">
+                    <span>Done & Return to Page</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== PAYMENT CHECKPOINT ==================== -->
+    <div id="payment-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="payment-title">
+        <div class="modal-box payment-box">
+            <h3 id="payment-title" class="modal-title">Complete Payment to Continue</h3>
+            <p class="modal-sub">Scan the QR code below for the selected session amount before confirming your booking.</p>
+
+            <div class="payment-layout">
+                <div class="payment-qr-wrap">
+                    <img
+                        class="payment-qr"
+                        src="https://docs.google.com/u/0/forms-images-rt/AMfapbkxaQI2hsI3vxlqKxILcU7XqEmKUt9abwcT3dNlElVJP5NKrtKTspiGS8_ORf3fsAI2PWOhCYmfTFEuoPNy8j1WHRquejZDKn5Ayfn6GNzGjA5rq3ndLt12kmjor4njt7yi3tmzR6TSdHR0EGlN7yFa5OcZ-EKIuXW_xuFR06AqDmhPPCswRusw3wY7kAUwBeJL54ND4c0=w564"
+                        alt="Payment QR code"
+                        referrerpolicy="no-referrer"
+                    >
+                </div>
+                <div class="payment-copy">
+                    <strong>Pay using any UPI app</strong>
+                    Open your UPI app, scan the QR code, and complete the payment shown below. Keep the transaction confirmation for your records.
+                    <span id="payment-amount" class="payment-amount">Amount: ₹999</span>
+                </div>
+            </div>
+
+            <label class="payment-confirm" for="payment-complete">
+                <input type="checkbox" id="payment-complete">
+                <span>I have completed the payment for this session and understand that the booking is confirmed only after payment verification.</span>
+            </label>
+            <div class="form-group" style="margin-top: 16px;">
+                <label class="form-label" for="payment-reference">UPI transaction reference / UTR <span>*</span></label>
+                <input type="text" id="payment-reference" class="form-control" inputmode="numeric" autocomplete="off" placeholder="Enter the reference shown in your UPI app" maxlength="80">
+            </div>
+            <p class="payment-disclaimer">Your slot is held as a booking request while payment is verified. If the QR does not load, please contact us before submitting.</p>
+
+            <div id="payment-alert" class="inline-alert hidden" style="margin-top: 16px; margin-bottom: 0;">
+                <span id="payment-alert-msg">Please complete the payment and enter your UPI transaction reference before continuing.</span>
+            </div>
+
+            <div class="modal-actions" style="margin-top: 18px;">
+                <button type="button" class="btn-primary" onclick="confirmPaidBooking()">I’ve Paid — Continue to Confirmation</button>
+                <button type="button" class="btn-secondary" onclick="closePaymentModal()">Go Back</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== INTERACTIVE SCRIPT ==================== -->
+    <script>
+        // 1. Plan & Slot Configuration
+        const PLANS = {
+            clarity: {
+                key: 'clarity',
+                name: '30-Min Clarity Call',
+                price: '₹999',
+                duration: 30
+            },
+            deepdive: {
+                key: 'deepdive',
+                name: '60-Min Deep Dive Strategy',
+                price: '₹1,999',
+                duration: 60
+            }
+        };
+
+        const IST_SLOTS = [
+            { label: '11:00 AM', hour: 11, minute: 0, bookedIndices: [1, 4] },
+            { label: '12:30 PM', hour: 12, minute: 30, bookedIndices: [2] },
+            { label: '04:00 PM', hour: 16, minute: 0, bookedIndices: [0, 5] },
+            { label: '05:30 PM', hour: 17, minute: 30, bookedIndices: [3] },
+            { label: '07:30 PM', hour: 19, minute: 30, bookedIndices: [] },
+            { label: '09:00 PM', hour: 21, minute: 0, bookedIndices: [1] }
+        ];
+
+        const state = {
+            step: 1,
+            planKey: 'clarity',
+            dates: [],
+            selectedDateIndex: 0,
+            selectedTimeLabel: '07:30 PM',
+            bookingId: '',
+            meetUrl: '',
+            attendeeName: '',
+            attendeeEmail: '',
+            attendeePhone: '',
+            topic: '',
+            context: ''
+        };
+
+        // 2. Live Creator Avatar Loader (YouTube only -> Monogram Fallback)
+        const AVATAR_SOURCES = [
+            'https://unavatar.io/youtube/Rational_Mishra'
+        ];
+
+        function loadCreatorAvatar(index = 0) {
+            if (index >= AVATAR_SOURCES.length) return;
+            const probe = new Image();
+            probe.onload = function () {
+                if (probe.naturalWidth > 20) {
+                    applyAvatarToDom(AVATAR_SOURCES[index]);
+                } else {
+                    loadCreatorAvatar(index + 1);
+                }
+            };
+            probe.onerror = function () {
+                loadCreatorAvatar(index + 1);
+            };
+            probe.src = AVATAR_SOURCES[index];
+        }
+
+        function applyAvatarToDom(src) {
+            document.querySelectorAll('[data-creator-img]').forEach(img => {
+                img.src = src;
+                img.style.display = 'block';
+            });
+            document.querySelectorAll('[data-creator-fallback]').forEach(el => {
+                el.style.display = 'none';
+            });
+        }
+
+        // 3. Build Upcoming 7 Days (IST)
+        function initDates() {
+            const daysShort = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+            const monthsShort = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+            const now = new Date();
+
+            state.dates = [];
+            for (let i = 1; i <= 7; i++) {
+                const d = new Date(now);
+                d.setDate(now.getDate() + i);
+                state.dates.push({
+                    dateObj: d,
+                    dayName: daysShort[d.getDay()],
+                    dayNum: d.getDate(),
+                    monthName: monthsShort[d.getMonth()],
+                    fullLabel: `${daysShort[d.getDay()]}, ${d.getDate()} ${monthsShort[d.getMonth()]} ${d.getFullYear()}`
+                });
+            }
+        }
+
+        function renderDateStrip() {
+            const container = document.getElementById('date-strip');
+            container.innerHTML = state.dates.map((item, idx) => `
+                <button type="button"
+                        class="date-pill ${idx === state.selectedDateIndex ? 'selected' : ''}"
+                        onclick="selectDate(${idx})">
+                    <span class="date-day">${item.dayName}</span>
+                    <span class="date-num">${item.dayNum}</span>
+                    <span class="date-month">${item.monthName}</span>
+                </button>
+            `).join('');
+        }
+
+        function renderTimeGrid() {
+            const container = document.getElementById('time-grid');
+            const dayIdx = state.selectedDateIndex;
+
+            container.innerHTML = IST_SLOTS.map(slot => {
+                const isBooked = slot.bookedIndices.includes(dayIdx);
+                const isSelected = !isBooked && state.selectedTimeLabel === slot.label;
+                return `
+                    <button type="button"
+                            class="time-slot ${isSelected ? 'selected' : ''}"
+                            ${isBooked ? 'disabled' : ''}
+                            onclick="selectTime('${slot.label}')">
+                        <span>${slot.label} IST</span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        // 4. Step 1, Step 2, Step 3 State & Navigation
+        function selectPlan(key) {
+            state.planKey = key;
+            document.getElementById('plan-card-clarity').classList.toggle('selected', key === 'clarity');
+            document.getElementById('plan-card-deepdive').classList.toggle('selected', key === 'deepdive');
+            syncRecaps();
+        }
+
+        function selectDate(idx) {
+            state.selectedDateIndex = idx;
+            // Ensure selected time is available on newly chosen day
+            const currentSlot = IST_SLOTS.find(s => s.label === state.selectedTimeLabel);
+            if (!currentSlot || currentSlot.bookedIndices.includes(idx)) {
+                const firstOpen = IST_SLOTS.find(s => !s.bookedIndices.includes(idx));
+                state.selectedTimeLabel = firstOpen ? firstOpen.label : '';
+            }
+            document.getElementById('step2-alert').classList.add('hidden');
+            renderDateStrip();
+            renderTimeGrid();
+            syncRecaps();
+        }
+
+        function selectTime(label) {
+            state.selectedTimeLabel = label;
+            document.getElementById('step2-alert').classList.add('hidden');
+            renderTimeGrid();
+            syncRecaps();
+        }
+
+        function syncRecaps() {
+            const plan = PLANS[state.planKey];
+            const dateItem = state.dates[state.selectedDateIndex];
+            const dateStr = dateItem ? dateItem.fullLabel : '';
+
+            document.getElementById('step1-recap').textContent = `${plan.name} (${plan.price})`;
+            document.getElementById('step2-plan-pill').textContent = `${plan.name} • ${plan.price}`;
+            document.getElementById('step3-summary-pill').innerHTML =
+                `<strong>${plan.name} (${plan.price})</strong> • ${dateStr} at ${state.selectedTimeLabel} IST`;
+            document.getElementById('confirm-btn-label').textContent =
+                `Continue to Payment (${plan.price})`;
+            document.getElementById('mobile-bar-plan').textContent =
+                `${plan.name} • ${plan.price}`;
+            document.getElementById('payment-amount').textContent = `Amount: ${plan.price}`;
+        }
+
+        function goToStep(stepNum) {
+            if (stepNum === 3 && !state.selectedTimeLabel) {
+                goToStep(2);
+                document.getElementById('step2-alert').classList.remove('hidden');
+                return;
+            }
+
+            state.step = stepNum;
+            document.getElementById('wizard-step-badge').textContent = `Step ${stepNum} of 3`;
+
+            [1, 2, 3].forEach(num => {
+                const panelId = num === 3 ? 'booking-form' : `panel-step-${num}`;
+                document.getElementById(panelId).classList.toggle('hidden', num !== stepNum);
+
+                const tab = document.getElementById(`step-tab-${num}`);
+                const circle = document.getElementById(`step-circle-${num}`);
+                tab.classList.remove('active', 'completed');
+
+                if (num < stepNum) {
+                    tab.classList.add('completed');
+                    circle.textContent = '✓';
+                } else if (num === stepNum) {
+                    tab.classList.add('active');
+                    circle.textContent = String(num);
+                } else {
+                    circle.textContent = String(num);
+                }
+            });
+
+            syncRecaps();
+
+            const bookingEl = document.getElementById('booking');
+            const y = bookingEl.getBoundingClientRect().top + window.scrollY - 82;
+            window.scrollTo({ top: y, behavior: 'smooth' });
+        }
+
+        function proceedToStep3() {
+            if (!state.selectedTimeLabel) {
+                document.getElementById('step2-alert').classList.remove('hidden');
+                return;
+            }
+            goToStep(3);
+        }
+
+        // 5. Form Submission -> Payment Checkpoint -> Confirmation
+        document.getElementById('booking-form').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const name = document.getElementById('input-name').value.trim();
+            const email = document.getElementById('input-email').value.trim();
+            const phone = document.getElementById('input-phone').value.trim();
+            const topic = document.getElementById('input-topic').value;
+            const context = document.getElementById('input-context').value.trim();
+
+            const alertBox = document.getElementById('step3-alert');
+            const alertMsg = document.getElementById('step3-alert-msg');
+
+            if (!name || !email || !email.includes('@') || !phone || !context) {
+                alertMsg.textContent = '⚠ Please enter your name, valid email, phone number, and pre-call context.';
+                alertBox.classList.remove('hidden');
+                return;
+            }
+            alertBox.classList.add('hidden');
+
+            const plan = PLANS[state.planKey];
+            const dateItem = state.dates[state.selectedDateIndex];
+            const randCode = Math.floor(1000 + Math.random() * 9000);
+            const meetSlug = Math.random().toString(36).substring(2, 6) + '-' + Math.random().toString(36).substring(2, 6);
+
+            state.bookingId = `#RM-${randCode}`;
+            state.meetUrl = `https://meet.google.com/rm-${meetSlug}`;
+            state.attendeeName = name;
+            state.attendeeEmail = email;
+            state.attendeePhone = phone;
+            state.topic = topic;
+            state.context = context;
+
+            document.getElementById('modal-booking-id').textContent = state.bookingId;
+            document.getElementById('modal-plan').textContent = `${plan.name} (${plan.price})`;
+            document.getElementById('modal-datetime').textContent = `${dateItem.fullLabel} • ${state.selectedTimeLabel} IST`;
+            document.getElementById('modal-attendee').textContent = `${name} (${email})`;
+            document.getElementById('modal-topic').textContent = topic;
+            document.getElementById('modal-meet-url').textContent = state.meetUrl;
+
+            openPaymentModal();
+        });
+
+        function openPaymentModal() {
+            const checkbox = document.getElementById('payment-complete');
+            checkbox.checked = false;
+            document.getElementById('payment-alert').classList.add('hidden');
+            document.getElementById('payment-modal').classList.add('open');
+        }
+
+        function closePaymentModal() {
+            document.getElementById('payment-modal').classList.remove('open');
+        }
+
+        function confirmPaidBooking() {
+            const checkbox = document.getElementById('payment-complete');
+            const alertBox = document.getElementById('payment-alert');
+
+            if (!checkbox.checked) {
+                alertBox.classList.remove('hidden');
+                return;
+            }
+
+            alertBox.classList.add('hidden');
+            closePaymentModal();
+            document.getElementById('confirm-modal').classList.add('open');
+        }
+
+        function copyMeetLink() {
+            const text = state.meetUrl;
+            const tempInput = document.createElement('input');
+            tempInput.value = text;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+
+            const btn = document.getElementById('copy-meet-btn');
+            btn.textContent = 'Copied!';
+            setTimeout(() => { btn.textContent = 'Copy'; }, 2000);
+        }
+
+        function downloadIcsInvite() {
+            const plan = PLANS[state.planKey];
+            const dateItem = state.dates[state.selectedDateIndex];
+            const slotObj = IST_SLOTS.find(s => s.label === state.selectedTimeLabel) || IST_SLOTS[4];
+
+            const start = new Date(dateItem.dateObj);
+            start.setHours(slotObj.hour, slotObj.minute, 0, 0);
+            const end = new Date(start.getTime() + plan.duration * 60000);
+
+            const fmt = (d) => d.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+            const icsContent = [
+                'BEGIN:VCALENDAR',
+                'VERSION:2.0',
+                'PRODID:-//Rational Mishra//1:1 Consultation//EN',
+                'BEGIN:VEVENT',
+                `UID:${state.bookingId.replace('#', '')}@rationalmishra.com`,
+                `DTSTAMP:${fmt(new Date())}`,
+                `DTSTART:${fmt(start)}`,
+                `DTEND:${fmt(end)}`,
+                `SUMMARY:1:1 Consultation with Rational Mishra (${plan.name})`,
+                `DESCRIPTION:Topic: ${state.topic}\\nGoogle Meet: ${state.meetUrl}\\nContext: ${state.context.replace(/\n/g, ' ')}`,
+                `LOCATION:${state.meetUrl}`,
+                'END:VEVENT',
+                'END:VCALENDAR'
+            ].join('\r\n');
+
+            const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `Rational-Mishra-1on1-${state.bookingId.replace('#', '')}.ics`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        function closeConfirmModal() {
+            document.getElementById('confirm-modal').classList.remove('open');
+            document.getElementById('payment-complete').checked = false;
+            document.getElementById('booking-form').reset();
+            goToStep(1);
+        }
+
+        // Mobile navigation
+        function setupMobileMenu() {
+            const toggle = document.getElementById('menu-toggle');
+            const menu = document.getElementById('nav-menu');
+            if (!toggle || !menu) return;
+
+            toggle.addEventListener('click', () => {
+                const isOpen = toggle.getAttribute('aria-expanded') === 'true';
+                toggle.setAttribute('aria-expanded', String(!isOpen));
+                toggle.setAttribute('aria-label', isOpen ? 'Open navigation menu' : 'Close navigation menu');
+                menu.classList.toggle('open', !isOpen);
+            });
+
+            menu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    toggle.setAttribute('aria-expanded', 'false');
+                    toggle.setAttribute('aria-label', 'Open navigation menu');
+                    menu.classList.remove('open');
+                });
+            });
+        }
+
+        // 6. FAQ Accordion
+        function toggleFaq(btn) {
+            const item = btn.closest('.faq-item');
+            item.classList.toggle('open');
+        }
+
+        // 7. Hide Sticky Mobile Bar When Booking Wizard Is Visible
+        function setupMobileBarObserver() {
+            const bar = document.getElementById('mobile-bar');
+            const bookingSection = document.getElementById('booking');
+            if (!bar || !bookingSection || !('IntersectionObserver' in window)) return;
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    bar.classList.toggle('hidden-bar', entry.isIntersecting);
+                });
+            }, { threshold: 0.15 });
+
+            observer.observe(bookingSection);
+        }
+
+        // Initialize Page
+        window.addEventListener('DOMContentLoaded', () => {
+            initDates();
+            renderDateStrip();
+            renderTimeGrid();
+            syncRecaps();
+            loadCreatorAvatar(0);
+            setupMobileMenu();
+            setupMobileBarObserver();
+        });
+    </script>
+</body>
+</html>
