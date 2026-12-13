@@ -79,12 +79,14 @@ app.use(helmet({
 app.use(express.json({ limit: '32kb' }));
 
 function getIstDate(date = new Date()) {
-    return new Intl.DateTimeFormat('en-CA', {
+    const parts = new Intl.DateTimeFormat('en-CA', {
         timeZone: TIMEZONE,
         year: 'numeric',
         month: '2-digit',
         day: '2-digit'
-    }).format(date);
+    }).formatToParts(date);
+    const values = Object.fromEntries(parts.filter(part => part.type !== 'literal').map(part => [part.type, part.value]));
+    return `${values.year}-${values.month}-${values.day}`;
 }
 
 function addDays(dateIso, days) {

@@ -34,7 +34,7 @@ function setHidden(id, hidden) {
 function setAlert(id, message, visible = true) {
     const alert = byId(id);
     if (message) {
-        const messageNode = byId(`${id}-msg`);
+        const messageNode = byId(`${id}-msg`) || alert.querySelector('span');
         if (messageNode) messageNode.textContent = message;
     }
     alert.classList.toggle('hidden', !visible);
@@ -325,8 +325,8 @@ async function confirmPaidBooking() {
         if (error.status === 409) {
             closePaymentModal();
             goToStep(2);
-            setAlert('step2-alert', 'That slot was just booked by someone else. Please choose another available time.', true);
             await loadAvailability();
+            setAlert('step2-alert', 'That slot was just booked by someone else. Please choose another available time.', true);
         } else {
             setAlert('payment-alert', error.message, true);
         }
