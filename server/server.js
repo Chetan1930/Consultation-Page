@@ -289,8 +289,9 @@ app.post('/api/bookings', rateLimit({ windowMs: 10 * 60_000, max: 5 }), async (r
         return res.status(400).json({ error: error.message });
     }
 
-    const client = await pool.connect();
+    let client;
     try {
+        client = await pool.connect();
         await client.query('BEGIN');
         await expireStaleBookings(client);
 
@@ -316,13 +317,13 @@ app.post('/api/bookings', rateLimit({ windowMs: 10 * 60_000, max: 5 }), async (r
             message: 'Booking request received. Payment verification is pending.'
         });
     } catch (error) {
-        await client.query('ROLLBACK');
+        if (client) await client.query('ROLLBACK').catch(() => {});
         if (error.code === '23505') {
             return res.status(409).json({ error: 'That time slot is no longer available.' });
         }
         return next(error);
     } finally {
-        client.release();
+        client?.release();
     }
 });
 
